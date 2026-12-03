@@ -142,6 +142,10 @@ return {
 			vim.g.tmux_navigator_no_mappings = 1
 		end,
 		config = function()
+			-- Inside Herdr, after/plugin/herdr_nav.lua owns Ctrl+h/j/k/l.
+			if vim.env.HERDR_PANE_ID then
+				return
+			end
 			for key, direction in pairs({ h = "Left", j = "Down", k = "Up", l = "Right" }) do
 				vim.keymap.set("n", "<C-" .. key .. ">", "<cmd>TmuxNavigate" .. direction .. "<cr>", {
 					silent = true,
