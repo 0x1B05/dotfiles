@@ -24,6 +24,11 @@ proxy() (
     "$@"
 )
 
+agy() (
+    proxy-on
+    command agy "$@"
+)
+
 undelfile() {
     mv -i ~/.trash/"$@" ./
 }
