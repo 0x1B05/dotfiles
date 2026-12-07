@@ -10,6 +10,16 @@ new_tab = ["prefix+c", "prefix+enter"]
 # tmux-style vertical split: prefix+\ (keep Herdr's prefix+v)
 split_vertical = ["prefix+v", 'prefix+\']
 
+# Switch workspaces by sidebar order: prefix+shift+1 .. prefix+shift+9.
+switch_workspace = "prefix+shift+1..9"
+
+# Move the active tab: shift+j toward the front, shift+k toward the back.
+move_tab_previous = "prefix+shift+j"
+move_tab_next = "prefix+shift+k"
+
+# Jump to an agent row by index.
+focus_agent = "prefix+alt+1..9"
+
 # Seamless Ctrl+h/j/k/l between Vim/Neovim splits and Herdr panes.
 # The plugin checks the focused pane's foreground process: if it is Vim or
 # Neovim it forwards the key; otherwise it moves Herdr's pane focus.
@@ -47,6 +57,7 @@ enabled = true
 
 [ui]
 status_indicators = "symbols"
+hide_tab_bar_when_single_tab = true
 
 [theme]
 name = "catppuccin"
