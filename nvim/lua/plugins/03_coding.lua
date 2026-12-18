@@ -7,6 +7,7 @@ return {
 	-- leap
 	{
 		"folke/flash.nvim",
+		version = false,
 		event = "VeryLazy",
 		---@type Flash.Config
 		opts = {

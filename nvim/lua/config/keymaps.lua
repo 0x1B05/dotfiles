@@ -46,9 +46,9 @@ local function move_split_border(direction)
 	local target = delta > 0 and (adjacent ~= current and current or opposite)
 		or (adjacent ~= current and adjacent or current)
 	if dimension == "width" then
-		vim.api.nvim_win_set_width(target, vim.api.nvim_win_get_width(target) + delta)
+		vim.api.nvim_win_resize(target, vim.api.nvim_win_get_width(target) + delta, -1)
 	else
-		vim.api.nvim_win_set_height(target, vim.api.nvim_win_get_height(target) + delta)
+		vim.api.nvim_win_resize(target, -1, vim.api.nvim_win_get_height(target) + delta)
 	end
 end
 
@@ -189,14 +189,23 @@ M.leap = {
 		desc = "Treesitter Search",
 	},
 }
+local function diagnostic_jump(count)
+	vim.diagnostic.jump({
+		count = count,
+		on_jump = function(_, bufnr)
+			vim.diagnostic.open_float({ bufnr = bufnr })
+		end,
+	})
+end
+
 M.lsp = {
 	{ "gh", "<cmd>lua vim.lsp.buf.hover()<CR>", desc = "hover the variable definition" },
 	{ "gl", "<cmd>lua vim.diagnostic.open_float()<CR>", desc = "diagnostic float" },
 	{ "<leader>la", "<cmd>lua vim.lsp.buf.code_action()<cr>", desc = "code action" },
 	{ "<leader>lf", util.format, desc = "Format" },
 	{ "<leader>li", "<cmd>LspInfo<cr>", desc = "LspInfo" },
-	{ "<leader>lj", "<cmd>lua vim.diagnostic.jump({ count = 1, float = true })<cr>", desc = "go to next diagnostic" },
-	{ "<leader>lk", "<cmd>lua vim.diagnostic.jump({ count = -1, float = true })<cr>", desc = "go to prev diagnostic" },
+	{ "<leader>lj", function() diagnostic_jump(1) end, desc = "go to next diagnostic" },
+	{ "<leader>lk", function() diagnostic_jump(-1) end, desc = "go to prev diagnostic" },
 	{ "<leader>lr", "<cmd>lua vim.lsp.buf.rename()<cr>", desc = "rename buffer" },
 	{ "<leader>ls", "<cmd>lua vim.lsp.buf.signature_help()<CR>", desc = "signature help" },
 }

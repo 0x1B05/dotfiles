@@ -6,7 +6,6 @@ M.opt_g = {
 	mapleader = ";",
 	maplocalleader = ";",
 	-- split gdb and source code window vertical
-	encoding = "utf-8",
 	termdebug_wide = "1",
 	markdown_recommended_style = 0,
 	-- knap

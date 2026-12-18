@@ -1,13 +1,5 @@
 return {
 	{
-		"theniceboy/nvim-deus",
-		lazy = true,
-		priority = 1000,
-		config = function()
-			vim.cmd([[colorscheme deus]])
-		end,
-	},
-	{
 		"catppuccin/nvim",
 		name = "catppuccin",
 		lazy = false,
@@ -48,13 +40,11 @@ return {
 				custom_highlights = function(colors)
 					return {
 						WinSeparator = { fg = colors.surface2 },
-						VertSplit = { fg = colors.surface2 },
 					}
 				end,
 				integrations = {
 					blink_cmp = true,
 					gitsigns = true,
-					nvimtree = true,
 					treesitter = true,
 					which_key = true,
 					-- For more plugins integrations please scroll down (https://github.com/catppuccin/nvim#integrations)
