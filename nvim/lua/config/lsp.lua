@@ -15,7 +15,7 @@ function M.on_attach(_, bufnr)
 		local mode = key.mode or "n"
 		local lhs = key[1]
 		local rhs = key[2]
-		local opts = { desc = key.desc, buffer = bufnr }
+		local opts = { desc = key.desc, buf = bufnr }
 		vim.keymap.set(mode, lhs, rhs, opts)
 	end
 end

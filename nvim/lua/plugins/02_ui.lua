@@ -309,7 +309,6 @@ return {
 			vim.treesitter.query.set("bash", "injections", "")
 		end,
 		cmd = { "TSUpdateSync", "TSUpdate", "TSInstall" },
-		dependencies = { "nvim-treesitter/nvim-treesitter-textobjects", "HiPhish/nvim-ts-rainbow2" },
 		opts_extend = { "ensure_installed" },
 		---@type TSConfig
 		---@diagnostic disable-next-line: missing-fields
@@ -355,10 +354,6 @@ return {
 				"xml",
 				"yaml",
 				"zathurarc",
-			},
-			rainbow = {
-				enable = false,
-				query = { latex = "rainbow-parens" },
 			},
 		},
 		config = function(_, opts)
