@@ -19,6 +19,13 @@ Host ysyx-vm
     ForwardX11 true
     IdentityFile ~/.ssh/id_ed25519_ysyx
 
+Host vu13p
+    HostName 172.28.2.90
+    User liujunqi
+    Port 22
+    IdentityFile ~/.ssh/id_ed25519_vu13p
+    IdentitiesOnly yes
+
 Host eda01 open*
     User liujunqi
     Port 22
