@@ -25,6 +25,7 @@ stow_packages=(
 	mpv
 	mpd
 	ncmpcpp
+	pdfpc
 	zathura
 	surfer
 	swaync
@@ -70,6 +71,7 @@ default_user_packages=(
 	mpv
 	mpd
 	ncmpcpp
+	pdfpc
 	zathura
 	surfer
 	swaync
@@ -272,6 +274,7 @@ stow_user_package() {
 		mpv) run_stow "$HOME/.config/mpv" mpv ;;
 		mpd) run_stow "$HOME/.config/mpd" mpd ;;
 		ncmpcpp) run_stow "$HOME/.config/ncmpcpp" ncmpcpp ;;
+		pdfpc) run_stow "$HOME/.config/pdfpc" pdfpc ;;
 		zathura) run_stow "$HOME/.config/zathura" zathura ;;
 		surfer) run_stow "$HOME/.config/surfer" surfer ;;
 		swaync) run_stow "$HOME/.config/swaync" swaync ;;
