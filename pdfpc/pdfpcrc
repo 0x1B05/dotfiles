@@ -130,3 +130,5 @@ mouse S+1               next10
 mouse 2                 overview
 mouse 3                 prev
 mouse S+3               prev10
+
+option disable-scrolling true
