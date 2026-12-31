@@ -1,14 +1,15 @@
 // Outputs. niri auto-arranges outputs that don't have an explicit position.
+output "HDMI-A-2" {
+    scale 1.07
+    position x=0 y=0
+}
+
 output "eDP-1" {
     mode "1920x1080@60.000"
     scale 1.0
-    position x=0 y=0
+    position x=840 y=2025
 }
 
 output "DP-1" {
     scale 1.0
-}
-
-output "HDMI-A-2" {
-    scale 1.07
 }
