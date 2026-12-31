@@ -15,6 +15,7 @@ packages=()
 stow_packages=(
 	hypr
 	herdr
+	niri
 	fcitx5
 	waybar
 	wal
@@ -61,6 +62,7 @@ system_packages=(
 default_user_packages=(
 	hypr
 	herdr
+	niri
 	fcitx5
 	waybar
 	wal
@@ -264,6 +266,7 @@ stow_user_package() {
 	case "$package" in
 		hypr) run_stow "$HOME/.config/hypr" hypr ;;
 		herdr) run_stow "$HOME/.config/herdr" herdr ;;
+		niri) run_stow "$HOME/.config/niri" niri ;;
 		fcitx5) run_stow "$HOME/.config/fcitx5" fcitx5 ;;
 		waybar) run_stow "$HOME/.config/waybar" waybar ;;
 		wal) run_stow "$HOME/.config/wal" wal ;;

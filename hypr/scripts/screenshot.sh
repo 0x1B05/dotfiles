@@ -10,12 +10,16 @@ option3="Fullscreen"
 options="$option1\n$option2\n$option3"
 
 set_opacity_full() {
-    hyprctl keyword decoration:active_opacity 1
+    if [ "$XDG_CURRENT_DESKTOP" = "Hyprland" ]; then
+        hyprctl keyword decoration:active_opacity 1
+    fi
     sleep 0.2
 }
 
 reset_opacity() {
-    hyprctl keyword decoration:active_opacity 0.9
+    if [ "$XDG_CURRENT_DESKTOP" = "Hyprland" ]; then
+        hyprctl keyword decoration:active_opacity 0.9
+    fi
 }
 
 geom_size() {
