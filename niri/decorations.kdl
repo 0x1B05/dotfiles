@@ -1,4 +1,4 @@
-// Layout and decorations for niri 26.04.
+// Layout and decorations for niri 26.12.
 // Reference: https://niri-wm.github.io/niri/Configuration:-Layout.html
 
 layout {
@@ -41,7 +41,7 @@ layout {
         color "#0007"
     }
 
-    // niri 26.04: show a compact indicator for tabbed columns.
+    // niri 26.12: show a compact indicator for tabbed columns.
     tab-indicator {
         hide-when-single-tab
     }
