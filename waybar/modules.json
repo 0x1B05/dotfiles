@@ -48,6 +48,21 @@
         "separate-outputs": true
     },
 
+    // niri Workspaces
+    "niri/workspaces": {
+        "format": "{index}",
+        "on-click": "activate"
+    },
+
+    // niri Window
+    "niri/window": {
+        "format": "{}",
+        "separate-outputs": true,
+        "rewrite": {
+            "(.*) — Mozilla Firefox": "$1"
+        }
+    },
+
     // Empty
     "custom/empty": {
         "format": ""
@@ -118,7 +133,7 @@
     // Power Menu
     "custom/exit": {
         "format": "",
-        "on-click": "wlogout",
+        "on-click": "/home/0x1b05/dotfiles/scripts/exit.sh",
         "tooltip": false
     },
 

@@ -1,0 +1,18 @@
+// Miscellaneous niri 26.04 settings.
+// Reference: https://niri-wm.github.io/niri/Configuration:-Miscellaneous.html
+
+// prefer-no-csd
+
+screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
+
+// niri 26.04 background blur defaults.
+blur {
+    passes 3
+    offset 3.0
+    noise 0.02
+    saturation 1.5
+}
+
+cursor {
+    xcursor-size 18
+}

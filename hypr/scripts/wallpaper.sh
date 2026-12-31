@@ -8,31 +8,32 @@ blur_file="$HOME/dotfiles/.settings/blur.sh"
 wallpaper_dir="$HOME/Beauti/wallpaper"
 thumbnail_dir="$HOME/.cache/wallpaper-thumbnails"
 
+set_swaybg() {
+    # Only replace the background managed by this niri session.
+    [[ -f "$1" ]] || return 1
+    if systemctl --user is-active --quiet niri-swaybg.service; then
+        systemctl --user stop niri-swaybg.service || return 1
+    fi
+    systemd-run --user --quiet --collect --unit=niri-swaybg.service \
+        --property=PartOf=graphical-session.target --service-type=exec swaybg -i "$1"
+}
+
 blur="50x30"
 [ -f "$blur_file" ] && blur=$(cat "$blur_file")
 
-# Create cache file if not exists
-if [ ! -f "$cache_file" ]; then
-    touch "$cache_file"
-    echo "$HOME/Beauti/wallpaper/default.jpg" >"$cache_file"
-fi
-
-# Create rasi file if not exists
-if [ ! -f "$rasi_file" ]; then
-    touch "$rasi_file"
-    echo "* { current-image: url(\"$HOME/Beauti/wallpaper/default.jpg\", height); }" >"$rasi_file"
-fi
-
-current_wallpaper=$(cat "$cache_file")
+current_wallpaper=
+[[ -f "$cache_file" ]] && current_wallpaper=$(<"$cache_file")
+[[ -f "$current_wallpaper" ]] || current_wallpaper="$wallpaper_dir/life2.jpg"
 
 case $1 in
+    "restore")
+        # Login only needs the image, not a new palette or a Waybar restart.
+        set_swaybg "$current_wallpaper"
+        exit $?
+        ;;
     "init")
         sleep 1
-        if [ -f "$cache_file" ]; then
-            wal -q -i "$current_wallpaper"
-        else
-            wal -q -i ~/Beauti/wallpaper/
-        fi
+        selected="$current_wallpaper"
         ;;
     "select")
         sleep 0.2
@@ -71,59 +72,51 @@ case $1 in
             echo "No wallpaper selected"
             exit
         fi
-        wal -q -i "$selected"
         ;;
     *)
-        wal -q -i ~/Beauti/wallpaper/
+        selected="$wallpaper_dir/"
         ;;
 esac
+
+# On niri, swaybg owns the wallpaper and wal only generates the palette.
+if [[ $XDG_CURRENT_DESKTOP == niri ]]; then
+    wal -n -q -i "$selected" || exit 1
+else
+    wal -q -i "$selected" || exit 1
+fi
 
 # -----------------------------------------------------
 # Load current pywal color scheme
 # -----------------------------------------------------
-source "$HOME/.cache/wal/colors.sh"
+source "$HOME/.cache/wal/colors.sh" || exit 1
 echo ":: Wallpaper: $wallpaper"
 
 # -----------------------------------------------------
 # get wallpaper image name
 # -----------------------------------------------------
-newwall=$(echo "$wallpaper" | sed "s|$HOME/Beauti/wallpaper/||g")
+newwall=${wallpaper##*/}
 
-# -----------------------------------------------------
-# Reload waybar with new colors
-# -----------------------------------------------------
-~/dotfiles/waybar/launch.sh
-
-# -----------------------------------------------------
-# Set the new wallpaper (Hyprpaper IPC Update)
-# -----------------------------------------------------
-echo ":: Using hyprpaper"
-
-# 1. Generate the config file for NEXT reboot
-wal_tpl=$(cat "$HOME/dotfiles/.settings/hyprpaper.tpl")
-# Replace WALLPAPER placeholder with actual path
-output=${wal_tpl//WALLPAPER/$wallpaper}
-echo "$output" > "$HOME/dotfiles/hypr/hyprpaper.conf"
-
-# 2. Apply immediately using IPC
-# Check if hyprpaper is running
-if pgrep -x "hyprpaper" > /dev/null; then
-    # Preload the new wallpaper
-    hyprctl hyprpaper preload "$wallpaper"
-    # Set the wallpaper (monitor left empty for all)
-    hyprctl hyprpaper wallpaper ",$wallpaper"
-    # Optional: Unload the old wallpaper to save memory (except the current one)
-    # hyprctl hyprpaper unload all 
+if [[ $XDG_CURRENT_DESKTOP == niri ]]; then
+    set_swaybg "$wallpaper" || exit 1
 else
-    # If not running, start it (it will read the config we just wrote)
-    hyprpaper &
+    ~/dotfiles/waybar/launch.sh
+    wal_tpl=$(<"$HOME/dotfiles/.settings/hyprpaper.tpl")
+    echo "${wal_tpl//WALLPAPER/$wallpaper}" > "$HOME/dotfiles/hypr/hyprpaper.conf"
+
+    if pgrep -x "hyprpaper" > /dev/null; then
+        hyprctl hyprpaper preload "$wallpaper"
+        hyprctl hyprpaper wallpaper ",$wallpaper"
+    else
+        hyprpaper &
+    fi
 fi
+printf '%s\n' "$wallpaper" >"$cache_file"
 
 if [ "$1" == "init" ]; then
     echo ":: Init"
 else
     sleep 1
-    dunstify "Changing wallpaper ..." "with image $newwall" -h int:value:33 -h string:x-dunst-stack-tag:wallpaper
+    notify-send "Changing wallpaper ..." "with image $newwall" -h int:value:33 -h string:x-dunst-stack-tag:wallpaper
     sleep 2
 fi
 
@@ -133,7 +126,7 @@ fi
 if [ "$1" == "init" ]; then
     echo ":: Init"
 else
-    dunstify "Creating blurred version ..." "with image $newwall" -h int:value:66 -h string:x-dunst-stack-tag:wallpaper
+    notify-send "Creating blurred version ..." "with image $newwall" -h int:value:66 -h string:x-dunst-stack-tag:wallpaper
 fi
 
 # Use quotes for paths to handle spaces
@@ -147,7 +140,6 @@ fi
 # -----------------------------------------------------
 # Write selected wallpaper into .cache files
 # -----------------------------------------------------
-echo "$wallpaper" >"$cache_file"
 echo "* { current-image: url(\"$blurred\", height); }" >"$rasi_file"
 
 # -----------------------------------------------------
@@ -157,7 +149,7 @@ echo "* { current-image: url(\"$blurred\", height); }" >"$rasi_file"
 if [ "$1" == "init" ]; then
     echo ":: Init"
 else
-    dunstify "Wallpaper procedure complete!" "with image $newwall" -h int:value:100 -h string:x-dunst-stack-tag:wallpaper
+    notify-send "Wallpaper procedure complete!" "with image $newwall" -h int:value:100 -h string:x-dunst-stack-tag:wallpaper
 fi
 
 echo "DONE!"

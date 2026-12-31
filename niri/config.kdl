@@ -1,0 +1,33 @@
+// niri 26.04 configuration.
+// Reference: https://niri-wm.github.io/niri/Configuration:-Introduction.html
+
+environment {
+    "XDG_CURRENT_DESKTOP" "niri"
+    "XDG_SESSION_DESKTOP" "niri"
+    "XDG_SESSION_TYPE" "wayland"
+
+    "XCURSOR_SIZE" "18"
+    "GDK_SCALE" "1"
+    "QT_SCALE_FACTOR" "1"
+
+    "QT_IM_MODULE" "fcitx"
+    "XMODIFIERS" "@im=fcitx"
+    "SDL_IM_MODULE" "fcitx"
+    "INPUT_METHOD" "fcitx"
+    "GLFW_IM_MODULE" "ibus"
+
+    "MOZ_ENABLE_WAYLAND" "1"
+    "ANKI_WAYLAND" "1"
+    "QT_QPA_PLATFORM" "wayland;xcb"
+    "QT_QPA_PLATFORMTHEME" "qt5ct"
+
+    "GTK_THEME" "Adwaita:dark"
+}
+
+include "startup.kdl"
+include "binds.kdl"
+include "decorations.kdl"
+include "input.kdl"
+include "monitors.kdl"
+include "windowrule.kdl"
+include "misc.kdl"

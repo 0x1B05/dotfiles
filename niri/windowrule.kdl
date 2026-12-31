@@ -1,0 +1,102 @@
+// Window and layer rules for niri 26.04.
+// Reference: https://niri-wm.github.io/niri/Configuration:-Window-Rules.html
+//            https://niri-wm.github.io/niri/Configuration:-Layer-Rules.html
+
+window-rule {
+    match app-id="org.pulseaudio.pavucontrol"
+    open-floating true
+    default-column-width { fixed 800; }
+    default-window-height { fixed 600; }
+}
+
+window-rule {
+    match app-id="blueman-manager"
+    open-floating true
+    default-column-width { fixed 800; }
+    default-window-height { fixed 600; }
+}
+
+window-rule {
+    match app-id="nm-connection-editor"
+    open-floating true
+}
+
+window-rule {
+    match app-id="qalculate-gtk"
+    open-floating true
+}
+
+window-rule {
+    match app-id="Meeting"
+    open-floating true
+}
+
+window-rule {
+    match title="Feishu Meetings"
+    open-floating true
+}
+
+window-rule {
+    match app-id="hyprland-share-picker"
+    open-floating true
+}
+
+window-rule {
+    match app-id="Vivado" title="win0"
+    open-floating true
+}
+
+window-rule {
+    match app-id="Vivado" title="^Vivado.*"
+    open-floating false
+}
+
+// Screenshot pin window. niri has no sticky pin, but floating windows are
+// always drawn above tiled windows on the current workspace.
+window-rule {
+    match app-id="swayimg_pin"
+    open-floating true
+    opacity 0.9
+    draw-border-with-background false
+}
+
+window-rule {
+    match app-id=r#"firefox$"# title="^Picture-in-Picture$"
+    open-floating true
+}
+
+// niri 26.04 background effects.
+window-rule {
+    match app-id="^foot$"
+    focus-ring {
+        off
+    }
+    background-effect {
+        blur true
+        xray true
+    }
+}
+
+layer-rule {
+    match namespace="swaync-control-center"
+    background-effect {
+        blur true
+        xray true
+    }
+}
+
+layer-rule {
+    match namespace="swaync-notification-window"
+    background-effect {
+        blur true
+        xray true
+    }
+}
+
+layer-rule {
+    match namespace="^launcher$"
+    background-effect {
+        blur true
+        xray true
+    }
+}
