@@ -1,0 +1,26 @@
+ignore-empty-password
+show-failed-attempts
+
+image=~/.cache/blurred_wallpaper.png
+scaling=fill
+color=151515
+
+font=Fira Sans SemiBold
+indicator-radius=80
+indicator-thickness=6
+line-uses-inside
+separator-color=00000000
+
+inside-color=151515cc
+ring-color=505050
+key-hl-color=7fc8ff
+bs-hl-color=cc2222
+text-color=c8c8c8
+
+inside-ver-color=151515cc
+ring-ver-color=cc8822
+text-ver-color=c8c8c8
+
+inside-wrong-color=151515cc
+ring-wrong-color=cc2222
+text-wrong-color=cc2222

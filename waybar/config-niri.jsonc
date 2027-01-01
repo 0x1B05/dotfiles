@@ -11,17 +11,6 @@
     // Load Modules
     "include": ["~/dotfiles/waybar/modules.json"],
 
-    // Use niri's shortcut overlay instead of the Hyprland launcher.
-    "custom/appmenu": {
-        "on-click-right": "niri msg action show-hotkey-overlay"
-    },
-    "custom/appmenuicon": {
-        "on-click-right": "niri msg action show-hotkey-overlay"
-    },
-    "custom/keybindings": {
-        "on-click": "niri msg action show-hotkey-overlay"
-    },
-
     // Modules Left
     "modules-left": [
         "custom/appmenu",
@@ -50,7 +39,6 @@
         "tray",
         "custom/notification",
         "idle_inhibitor",
-        "custom/exit",
         "clock"
     ]
 }

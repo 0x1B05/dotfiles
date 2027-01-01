@@ -1,20 +1,4 @@
 {
-// Workspaces
-    "hyprland/workspaces" : {
-        "on-click": "activate",
-        "active-only": false,
-        "all-outputs": true,
-        "format": "{}",
-        "format-icons": {
-            "urgent": "",
-            "active": "",
-            "default": ""
-        },
-        "persistent-workspaces": {
-            "*": 6
-        }
-    },
-
     // Taskbar
     "wlr/taskbar": {
         "format": "{icon}",
@@ -34,18 +18,6 @@
             "Firefox Web Browser": "Firefox",
             "Foot Server": "Terminal"
         }
-    },
-
-    // Hyprland Window
-    "hyprland/window": {
-        "rewrite": {
-            "(.*) - Brave": "$1",
-            "(.*) - Chromium": "$1",
-            "(.*) - Brave Search": "$1",
-            "(.*) - Outlook": "$1",
-            "(.*) Microsoft Teams": "$1"
-        },
-        "separate-outputs": true
     },
 
     // niri Workspaces
@@ -93,15 +65,15 @@
     // Wallpaper
     "custom/wallpaper": {
         "format": "",
-        "on-click": "~/dotfiles/hypr/scripts/wallpaper.sh select",
-        "on-click-right": "~/dotfiles/hypr/scripts/wallpaper.sh",
+        "on-click": "~/dotfiles/scripts/wallpaper.sh select",
+        "on-click-right": "~/dotfiles/scripts/wallpaper.sh",
         "tooltip": false
     },
 
     // Keybindings
     "custom/keybindings": {
         "format": "",
-        "on-click": "~/dotfiles/hypr/scripts/keybindings.sh",
+        "on-click": "niri msg action show-hotkey-overlay",
         "tooltip": false
     },
 
@@ -125,7 +97,7 @@
         "format": "Apps",
         // END APPS LABEL
         "on-click": "sleep 0.2;~/dotfiles/scripts/fuzzel.sh",
-        "on-click-right": "~/dotfiles/hypr/scripts/keybindings.sh",
+        "on-click-right": "niri msg action show-hotkey-overlay",
         "tooltip": false
     },
 
@@ -133,14 +105,7 @@
     "custom/appmenuicon": {
         "format": "",
         "on-click": "~/dotfiles/scripts/fuzzel.sh",
-        "on-click-right": "~/dotfiles/hypr/scripts/keybindings.sh",
-        "tooltip": false
-    },
-
-    // Power Menu
-    "custom/exit": {
-        "format": "",
-        "on-click": "/home/ethan/dotfiles/scripts/exit.sh",
+        "on-click-right": "niri msg action show-hotkey-overlay",
         "tooltip": false
     },
 
@@ -342,6 +307,6 @@
             "activated": "",
             "deactivated": ""
         },
-        "on-click-right": "hyprlock"
+        "on-click-right": "loginctl lock-session"
     }
 }

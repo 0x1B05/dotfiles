@@ -13,7 +13,6 @@ list_only=0
 packages=()
 
 stow_packages=(
-	hypr
 	herdr
 	niri
 	fcitx5
@@ -30,6 +29,7 @@ stow_packages=(
 	zathura
 	surfer
 	swaync
+	swaylock
 	cliphist
 	swayimg
 	tmux
@@ -60,7 +60,6 @@ system_packages=(
 )
 
 default_user_packages=(
-	hypr
 	herdr
 	niri
 	fcitx5
@@ -77,6 +76,7 @@ default_user_packages=(
 	zathura
 	surfer
 	swaync
+	swaylock
 	cliphist
 	swayimg
 	tmux
@@ -114,7 +114,7 @@ Options:
 
 Examples:
   ${0##*/} uv
-  ${0##*/} hypr waybar uv
+  ${0##*/} niri waybar uv
   ${0##*/} --dry-run uv
   ${0##*/} --adopt uv
   ${0##*/} --all
@@ -264,7 +264,6 @@ stow_user_package() {
 	local package="$1"
 
 	case "$package" in
-		hypr) run_stow "$HOME/.config/hypr" hypr ;;
 		herdr) run_stow "$HOME/.config/herdr" herdr ;;
 		niri) run_stow "$HOME/.config/niri" niri ;;
 		fcitx5) run_stow "$HOME/.config/fcitx5" fcitx5 ;;
@@ -281,6 +280,7 @@ stow_user_package() {
 		zathura) run_stow "$HOME/.config/zathura" zathura ;;
 		surfer) run_stow "$HOME/.config/surfer" surfer ;;
 		swaync) run_stow "$HOME/.config/swaync" swaync ;;
+		swaylock) run_stow "$HOME/.config/swaylock" swaylock ;;
 		cliphist) run_stow "$HOME/.config/cliphist" cliphist ;;
 		swayimg) run_stow "$HOME/.config/swayimg" swayimg ;;
 		tmux) run_stow "$HOME/.config/tmux" tmux ;;

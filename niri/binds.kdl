@@ -10,11 +10,11 @@ binds {
     Mod+B hotkey-overlay-title="Open a Browser: firefox" { spawn "firefox"; }
     Mod+E hotkey-overlay-title="Open a File Manager: nautilus" { spawn "nautilus"; }
     Mod+Ctrl+Return hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
-    Super+Alt+L hotkey-overlay-title="Lock the Screen: hyprlock" { spawn "hyprlock"; }
+    Super+Alt+L repeat=false hotkey-overlay-title="Lock the Screen: swaylock" { spawn "loginctl" "lock-session"; }
     Mod+Shift+B repeat=false { spawn "/home/ethan/dotfiles/waybar/launch.sh"; }
 
     // Screenshot and clipboard
-    Mod+A { spawn "/home/ethan/dotfiles/hypr/scripts/screenshot.sh"; }
+    Mod+A { spawn "/home/ethan/dotfiles/scripts/screenshot.sh"; }
     Mod+V { spawn "/home/ethan/dotfiles/scripts/cliphist.sh"; }
 
     // Media and brightness keys

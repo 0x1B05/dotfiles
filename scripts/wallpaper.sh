@@ -78,12 +78,8 @@ case $1 in
         ;;
 esac
 
-# On niri, swaybg owns the wallpaper and wal only generates the palette.
-if [[ $XDG_CURRENT_DESKTOP == niri ]]; then
-    wal -n -q -i "$selected" || exit 1
-else
-    wal -q -i "$selected" || exit 1
-fi
+# swaybg owns the wallpaper; wal only generates the color palette.
+wal -n -q -i "$selected" || exit 1
 
 # -----------------------------------------------------
 # Load current pywal color scheme
@@ -96,20 +92,7 @@ echo ":: Wallpaper: $wallpaper"
 # -----------------------------------------------------
 newwall=${wallpaper##*/}
 
-if [[ $XDG_CURRENT_DESKTOP == niri ]]; then
-    set_swaybg "$wallpaper" || exit 1
-else
-    ~/dotfiles/waybar/launch.sh
-    wal_tpl=$(<"$HOME/dotfiles/.settings/hyprpaper.tpl")
-    echo "${wal_tpl//WALLPAPER/$wallpaper}" > "$HOME/dotfiles/hypr/hyprpaper.conf"
-
-    if pgrep -x "hyprpaper" > /dev/null; then
-        hyprctl hyprpaper preload "$wallpaper"
-        hyprctl hyprpaper wallpaper ",$wallpaper"
-    else
-        hyprpaper &
-    fi
-fi
+set_swaybg "$wallpaper" || exit 1
 printf '%s\n' "$wallpaper" >"$cache_file"
 
 if [ "$1" == "init" ]; then

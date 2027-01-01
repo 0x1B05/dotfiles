@@ -30,7 +30,6 @@ _commandExists "waybar"
 _commandExists "swww"
 _commandExists "wal"
 _commandExists "gum"
-_commandExists "wlogout"
 
 echo
 echo "Press return to close the window"

@@ -9,19 +9,6 @@ option3="Fullscreen"
 
 options="$option1\n$option2\n$option3"
 
-set_opacity_full() {
-    if [ "$XDG_CURRENT_DESKTOP" = "Hyprland" ]; then
-        hyprctl keyword decoration:active_opacity 1
-    fi
-    sleep 0.2
-}
-
-reset_opacity() {
-    if [ "$XDG_CURRENT_DESKTOP" = "Hyprland" ]; then
-        hyprctl keyword decoration:active_opacity 0.9
-    fi
-}
-
 geom_size() {
     local size="${1#* }"
     printf '%s\n' "${size/x/,}"
@@ -34,9 +21,8 @@ case $choice in
 $option1)
     GEOM=$(slurp)
     if [ -n "$GEOM" ]; then
-        set_opacity_full
+        sleep 0.2
         grim -g "$GEOM" "$DIR$NAME"
-        reset_opacity
         if [ -f "$DIR$NAME" ]; then
             notify-send "Screenshot created and copied to clipboard" "Mode: Selected area"
             swappy -f "$DIR$NAME"
@@ -46,9 +32,8 @@ $option1)
 $option2)
     GEOM=$(slurp)
     if [ -n "$GEOM" ]; then
-        set_opacity_full
+        sleep 0.2
         grim -g "$GEOM" "$DIR$NAME"
-        reset_opacity
         if [ -f "$DIR$NAME" ]; then
             notify-send "Screenshot pinned" "Image is pinned to screen"
             swayimg --appid "swayimg_pin" --size="$(geom_size "$GEOM")" \

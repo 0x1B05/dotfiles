@@ -6,13 +6,13 @@ spawn-at-startup "systemctl" "--user" "start" "swaync.service"
 spawn-at-startup "wl-paste" "--watch" "cliphist" "store"
 
 // Polkit agent (needed for GUI privilege prompts).
-spawn-at-startup "systemctl" "--user" "start" "hyprpolkitagent"
+spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
 
 // xwayland-satellite is integrated since niri 25.08; it starts on demand.
 // Clash Verge is started by ~/.config/autostart/Clash Verge.desktop.
 
 // Wallpaper
-spawn-at-startup "/home/ethan/dotfiles/hypr/scripts/wallpaper.sh" "restore"
+spawn-at-startup "/home/ethan/dotfiles/scripts/wallpaper.sh" "restore"
 
 // Idle/lock
 spawn-at-startup "swayidle" "-w" \
@@ -20,6 +20,6 @@ spawn-at-startup "swayidle" "-w" \
     "timeout" "1800" "loginctl lock-session" \
     "timeout" "1860" "niri msg action power-off-monitors" "resume" "niri msg action power-on-monitors" \
     "timeout" "3600" "systemctl suspend" \
-    "lock" "pidof hyprlock || hyprlock" \
-    "before-sleep" "loginctl lock-session" \
+    "lock" "pidof -q swaylock || swaylock -f" \
+    "before-sleep" "pidof -q swaylock || swaylock -f" \
     "after-resume" "niri msg action power-on-monitors"
