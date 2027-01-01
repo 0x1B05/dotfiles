@@ -3,6 +3,12 @@
 
 prefer-no-csd
 
+// Don't show the "Important Hotkeys" pop-up at startup.
+// It can still be opened manually with Mod+Shift+Slash.
+hotkey-overlay {
+    skip-at-startup
+}
+
 screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
 
 // niri 26.12 background blur defaults.

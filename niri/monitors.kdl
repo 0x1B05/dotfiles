@@ -1,14 +1,14 @@
 // Outputs. niri auto-arranges outputs that don't have an explicit position.
+// Internal display on the left, external monitor on the right.
+// eDP-1 is 2560x1600 at scale 1.0, so its logical width is 2560.
 output "eDP-1" {
-    mode "1920x1080@60.000"
+    mode "2560x1600@120.017"
     scale 1.0
     position x=0 y=0
 }
 
 output "DP-1" {
-    scale 1.0
-}
-
-output "HDMI-A-2" {
-    scale 1.07
+    mode "3840x2160@59.997"
+    scale 0.83
+    position x=2560 y=0
 }
