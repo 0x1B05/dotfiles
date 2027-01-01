@@ -1,4 +1,4 @@
-// niri 26.04 input configuration.
+// niri 26.12 input configuration.
 // Reference: https://niri-wm.github.io/niri/Configuration:-Input.html
 
 input {
@@ -15,7 +15,7 @@ input {
         // repeat-delay 600
         // repeat-rate 25
         // track-layout "global"
-        numlock
+        // numlock
     }
 
     touchpad {
@@ -92,9 +92,9 @@ input {
     }
 
     // disable-power-key-handling
-    // warp-mouse-to-focus
+    warp-mouse-to-focus
     // focus-follows-mouse max-scroll-amount="0%"
-    // workspace-auto-back-and-forth
+    workspace-auto-back-and-forth
 
     // mod-key "Super"
     // mod-key-nested "Alt"

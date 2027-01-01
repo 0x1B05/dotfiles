@@ -1,11 +1,11 @@
-// Miscellaneous niri 26.04 settings.
+// Miscellaneous niri 26.12 settings.
 // Reference: https://niri-wm.github.io/niri/Configuration:-Miscellaneous.html
 
-// prefer-no-csd
+prefer-no-csd
 
 screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
 
-// niri 26.04 background blur defaults.
+// niri 26.12 background blur defaults.
 blur {
     passes 3
     offset 3.0
@@ -14,5 +14,5 @@ blur {
 }
 
 cursor {
-    xcursor-size 18
+    xcursor-size 24
 }

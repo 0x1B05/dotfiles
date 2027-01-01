@@ -1,6 +1,18 @@
-// Window and layer rules for niri 26.04.
+// Window and layer rules for niri 26.12.
 // Reference: https://niri-wm.github.io/niri/Configuration:-Window-Rules.html
 //            https://niri-wm.github.io/niri/Configuration:-Layer-Rules.html
+
+// Disable background fill behind borders/focus rings so transparent windows
+// (e.g. foot and inactive windows) don't get tinted by the focus ring color.
+window-rule {
+    draw-border-with-background false
+}
+
+// Make inactive windows semitransparent, matching Hyprland's inactive_opacity.
+window-rule {
+    match is-active=false
+    opacity 0.6
+}
 
 window-rule {
     match app-id="org.pulseaudio.pavucontrol"
@@ -37,11 +49,6 @@ window-rule {
 }
 
 window-rule {
-    match app-id="hyprland-share-picker"
-    open-floating true
-}
-
-window-rule {
     match app-id="Vivado" title="win0"
     open-floating true
 }
@@ -57,7 +64,6 @@ window-rule {
     match app-id="swayimg_pin"
     open-floating true
     opacity 0.9
-    draw-border-with-background false
 }
 
 window-rule {
@@ -65,12 +71,9 @@ window-rule {
     open-floating true
 }
 
-// niri 26.04 background effects.
+// niri 26.12 background effects.
 window-rule {
     match app-id="^foot$"
-    focus-ring {
-        off
-    }
     background-effect {
         blur true
         xray true
@@ -78,23 +81,13 @@ window-rule {
 }
 
 layer-rule {
-    match namespace="swaync-control-center"
-    background-effect {
-        blur true
-        xray true
-    }
-}
-
-layer-rule {
-    match namespace="swaync-notification-window"
-    background-effect {
-        blur true
-        xray true
-    }
+    match namespace="^swaync-(control-center|notification-window)$"
+    block-out-from "screencast"
 }
 
 layer-rule {
     match namespace="^launcher$"
+    geometry-corner-radius 12
     background-effect {
         blur true
         xray true
