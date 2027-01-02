@@ -10,33 +10,23 @@ sleep 1
 clear
 figlet "Timeshift"
 
-_isInstalledYay() {
-    package="$1";
-    check="$(yay -Qs --color always "${package}" | grep "local" | grep "${package} ")";
-    if [ -n "${check}" ] ; then
-        echo 0; #'0' means 'true' in Bash
-        return; #true
-    fi;
-    echo 1; #'1' means 'false' in Bash
-    return; #false
+_isInstalled() {
+    pacman -Q "$1" >/dev/null 2>&1
 }
 
-timeshift_installed=$(_isInstalledYay "timeshift")
-grubbtrfs_installed=$(_isInstalledYay "grub-btrfs")
-
-if [[ $timeshift_installed == "0" ]] ;then
+if _isInstalled "timeshift"; then
     echo ":: Timeshift is already installed"
 else
-    if gum confirm "DO YOU WANT TO INSTALL Timeshift now?" ;then
-        yay -S timeshift
+    if gum confirm "DO YOU WANT TO INSTALL Timeshift now?"; then
+        paru -S timeshift
     fi
 fi
-if [[ -d /boot/grub ]] && [[ $grubbtrfs_installed == "0" ]] ;then
+if [[ -d /boot/grub ]] && _isInstalled "grub-btrfs"; then
     echo ":: grub-btrfs is already installed"
-else
+elif [[ -d /boot/grub ]]; then
     echo ":: grub-btrfs is required to select a snapshot on grub bootloader."
-    if gum confirm "DO YOU WANT TO INSTALL grub-btrfs now?" ;then
-        yay -S grub-btrfs
+    if gum confirm "DO YOU WANT TO INSTALL grub-btrfs now?"; then
+        paru -S grub-btrfs
     fi
 fi
 sleep 3

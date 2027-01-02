@@ -1,3 +1,4 @@
 #!/bin/bash
 
-rm "$XDG_CACHE_HOME/cliphist/db"
+wl-copy -c 2>/dev/null || true
+rm -f "${XDG_CACHE_HOME:-$HOME/.cache}/cliphist/db"

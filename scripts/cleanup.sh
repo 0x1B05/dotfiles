@@ -10,6 +10,12 @@ cat <<"EOF"
 
 EOF
 
-sudo pacman -Rns $(pacman -Qtdq)
+orphans=$(pacman -Qtdq || true)
+if [ -n "$orphans" ]; then
+    # shellcheck disable=SC2086
+    sudo pacman -Rns $orphans
+else
+    echo ":: No orphan packages to remove."
+fi
 
 paru -Scc

@@ -53,6 +53,7 @@ link_packages=(
 	mimeapps
 	zsh
 	gtkwave
+	rime
 )
 
 system_packages=(
@@ -304,6 +305,7 @@ stow_user_package() {
 			link_file "$repo_root/zsh/.zprofile" "$HOME/.zprofile"
 			;;
 		gtkwave) link_file "$repo_root/gtkwave/.gtkwaverc" "$HOME/.gtkwaverc" ;;
+		rime) link_file "$repo_root/rime/default.custom.yaml" "$HOME/.local/share/fcitx5/rime/default.custom.yaml" ;;
 		*)
 			printf 'unknown user package: %s\n' "$package" >&2
 			exit 1

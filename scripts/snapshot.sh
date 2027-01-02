@@ -11,29 +11,18 @@ sleep 1
 clear
 figlet "Snapshot"
 
-_isInstalledYay() {
-    package="$1";
-    check="$(yay -Qs --color always "${package}" | grep "local" | grep "${package} ")";
-    if [ -n "${check}" ] ; then
-        echo 0; #'0' means 'true' in Bash
-        return; #true
-    fi;
-    echo 1; #'1' means 'false' in Bash
-    return; #false
+_isInstalled() {
+    pacman -Q "$1" >/dev/null 2>&1
 }
 
-timeshift_installed=$(_isInstalledYay "timeshift")
-grubbtrfs_installed=$(_isInstalledYay "grub-btrfs")
-
-if [[ $timeshift_installed == "0" ]] ;then
+if _isInstalled "timeshift"; then
     c=$(gum input --placeholder "Enter a comment for the snapshot...")
     sudo timeshift --create --comments "$c"
     sudo timeshift --list
-    if [[ -d /boot/grub ]] ;then
-        if [[ -d /boot/grub ]] && [[ $grubbtrfs_installed == "1" ]] ;then
-            if gum confirm "DO YOU WANT TO INSTALL grub-btrfs now?" ;then
-                yay -S grub-btrfs
-
+    if [[ -d /boot/grub ]]; then
+        if ! _isInstalled "grub-btrfs"; then
+            if gum confirm "DO YOU WANT TO INSTALL grub-btrfs now?"; then
+                paru -S grub-btrfs
             else
                 exit
             fi
@@ -43,14 +32,14 @@ if [[ $timeshift_installed == "0" ]] ;then
     echo "DONE. Snapshot $c created!"
 else
     echo "ERROR: Timeshift is not installed."
-    if gum confirm "DO YOU WANT TO INSTALL Timeshift now?" ;then
-        yay -S timeshift
-        echo 
+    if gum confirm "DO YOU WANT TO INSTALL Timeshift now?"; then
+        paru -S timeshift
+        echo
         echo ":: Timeshift has been installed. Please restart this script."
-        if [[ -d /boot/grub ]] && [[ $grubbtrfs_installed == "1" ]] ;then
+        if [[ -d /boot/grub ]] && ! _isInstalled "grub-btrfs"; then
             echo ":: grub-btrfs is required to select a snapshot on grub bootloader."
-            if gum confirm "DO YOU WANT TO INSTALL grub-btrfs now?" ;then
-                yay -S grub-btrfs
+            if gum confirm "DO YOU WANT TO INSTALL grub-btrfs now?"; then
+                paru -S grub-btrfs
             else
                 exit
             fi
