@@ -25,9 +25,9 @@ _folderExists() {
 }
 
 _commandExists "fuzzel"
-_commandExists "dunst"
+_commandExists "swaync"
 _commandExists "waybar"
-_commandExists "swww"
+_commandExists "swaybg"
 _commandExists "wal"
 _commandExists "gum"
 
