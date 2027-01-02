@@ -3,8 +3,6 @@
 # Cache file for holding the current wallpaper
 cache_file="$HOME/.cache/current_wallpaper"
 blurred="$HOME/.cache/blurred_wallpaper.png"
-rasi_file="$HOME/.cache/current_wallpaper.rasi"
-blur_file="$HOME/dotfiles/.settings/blur.sh"
 wallpaper_dir="$HOME/Beauti/wallpaper"
 thumbnail_dir="$HOME/.cache/wallpaper-thumbnails"
 
@@ -19,7 +17,6 @@ set_swaybg() {
 }
 
 blur="50x30"
-[ -f "$blur_file" ] && blur=$(cat "$blur_file")
 
 current_wallpaper=
 [[ -f "$cache_file" ]] && current_wallpaper=$(<"$cache_file")
@@ -119,11 +116,6 @@ if [ "$blur" != "0x0" ]; then
     magick "$blurred" -blur "$blur" "$blurred"
     echo ":: Blurred"
 fi
-
-# -----------------------------------------------------
-# Write selected wallpaper into .cache files
-# -----------------------------------------------------
-echo "* { current-image: url(\"$blurred\", height); }" >"$rasi_file"
 
 # -----------------------------------------------------
 # Send notification

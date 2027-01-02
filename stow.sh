@@ -19,7 +19,6 @@ stow_packages=(
 	waybar
 	wal
 	lazygit
-	rofi
 	fuzzel
 	yazi
 	mpv
@@ -67,7 +66,6 @@ default_user_packages=(
 	waybar
 	wal
 	lazygit
-	rofi
 	fuzzel
 	yazi
 	mpv
@@ -272,7 +270,6 @@ stow_user_package() {
 		waybar) run_stow "$HOME/.config/waybar" waybar ;;
 		wal) run_stow "$HOME/.config/wal" wal ;;
 		lazygit) run_stow "$HOME/.config/lazygit" lazygit ;;
-		rofi) run_stow "$HOME/.config/rofi" rofi ;;
 		fuzzel) run_stow "$HOME/.config/fuzzel" fuzzel ;;
 		yazi) run_stow "$HOME/.config/yazi" yazi ;;
 		mpv) run_stow "$HOME/.config/mpv" mpv ;;
