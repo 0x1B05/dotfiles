@@ -1,7 +1,7 @@
 // Programs started with the niri session.
 // Reference: https://niri-wm.github.io/niri/Configuration:-Miscellaneous.html#spawn-at-startup
 
-spawn-at-startup "/home/ethan/dotfiles/waybar/launch.sh"
+spawn-at-startup "~/dotfiles/waybar/launch.sh"
 spawn-at-startup "systemctl" "--user" "start" "swaync.service"
 spawn-at-startup "wl-paste" "--watch" "cliphist" "store"
 
@@ -12,7 +12,7 @@ spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
 // Clash Verge is started by ~/.config/autostart/Clash Verge.desktop.
 
 // Wallpaper
-spawn-at-startup "/home/ethan/dotfiles/scripts/wallpaper.sh" "restore"
+spawn-at-startup "~/dotfiles/scripts/wallpaper.sh" "restore"
 
 // Idle/lock
 spawn-at-startup "swayidle" "-w" \
