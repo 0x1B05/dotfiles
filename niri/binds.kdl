@@ -9,13 +9,15 @@ binds {
     Mod+Return hotkey-overlay-title="Open a Terminal: foot" { spawn "foot"; }
     Mod+B hotkey-overlay-title="Open a Browser: firefox" { spawn "firefox"; }
     Mod+E hotkey-overlay-title="Open a File Manager: nautilus" { spawn "nautilus"; }
-    Mod+Ctrl+Return hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
+    Mod+Ctrl+Return repeat=false hotkey-overlay-title="Run an Application: fuzzel" { spawn "/home/ethan/dotfiles/scripts/fuzzel.sh"; }
     Super+Alt+L repeat=false hotkey-overlay-title="Lock the Screen: swaylock" { spawn "loginctl" "lock-session"; }
     Mod+Shift+B repeat=false { spawn "/home/ethan/dotfiles/waybar/launch.sh"; }
 
-    // Screenshot and clipboard
-    Mod+A { spawn "/home/ethan/dotfiles/scripts/screenshot.sh"; }
-    Mod+V { spawn "/home/ethan/dotfiles/scripts/cliphist.sh"; }
+    // Screenshot, clipboard, and wallpaper
+    Mod+A repeat=false { spawn "/home/ethan/dotfiles/scripts/screenshot.sh"; }
+    Mod+V repeat=false { spawn "/home/ethan/dotfiles/scripts/cliphist.sh"; }
+    Mod+Shift+W repeat=false hotkey-overlay-title="Random Wallpaper" { spawn "/home/ethan/dotfiles/scripts/wallpaper.sh"; }
+    Mod+Ctrl+W repeat=false hotkey-overlay-title="Select Wallpaper" { spawn "/home/ethan/dotfiles/scripts/wallpaper.sh" "select"; }
 
     // Media and brightness keys
     XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1+ -l 1.0"; }
