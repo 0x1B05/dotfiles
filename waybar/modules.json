@@ -56,8 +56,8 @@
         "escape": true,
         "return-type": "json",
         "exec": "~/dotfiles/scripts/updates.sh",
-        "restart-interval": 60,
-        "on-click": "foot -e paru"
+        "interval": 3600,
+        "signal": 8
     },
 
     // Wallpaper
