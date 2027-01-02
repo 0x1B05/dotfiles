@@ -9,71 +9,79 @@ window-rule {
 }
 
 // Make inactive windows semitransparent, matching Hyprland's inactive_opacity.
+// Rules below that set `opacity` override this for specific windows.
 window-rule {
     match is-active=false
     opacity 0.6
 }
 
+// Utility floating dialogs with fixed size.
 window-rule {
-    match app-id="org.pulseaudio.pavucontrol"
+    match app-id=r#"^org\.pulseaudio\.pavucontrol$"#
+    match app-id=r#"^blueman-manager$"#
     open-floating true
     default-column-width { fixed 800; }
     default-window-height { fixed 600; }
 }
 
+// System utility, auth, and portal dialogs.
 window-rule {
-    match app-id="blueman-manager"
+    match app-id=r#"^(nm-connection-editor|qalculate-gtk)$"#
+    match app-id=r#"^(polkit-gnome-authentication-agent-1|xdg-desktop-portal-(gnome|gtk))$"#
     open-floating true
-    default-column-width { fixed 800; }
-    default-window-height { fixed 600; }
+    opacity 1.0
 }
 
+// Tencent Meeting (XWayland sub-windows & screen-share toolbars behave best floating).
 window-rule {
-    match app-id="nm-connection-editor"
+    match app-id=r#"^wemeetapp$"#
     open-floating true
+    opacity 1.0
 }
 
+// Feishu meeting & screen-share windows (keep main chat window tiled).
 window-rule {
-    match app-id="qalculate-gtk"
+    match app-id=r#"^Meeting$"#
+    match title=r#"^(Feishu Meetings|飞书会议)"#
+    match app-id=r#"(?i)feishu"# title=r#"(共享|Screen Share)"#
     open-floating true
+    opacity 1.0
 }
 
+// Vivado splash/subwindow floats; main IDE stays tiled.
 window-rule {
-    match app-id="Meeting"
-    open-floating true
-}
-
-window-rule {
-    match title="Feishu Meetings"
-    open-floating true
-}
-
-window-rule {
-    match app-id="Vivado" title="win0"
+    match app-id=r#"^Vivado$"# title=r#"^win0$"#
     open-floating true
 }
 
 window-rule {
-    match app-id="Vivado" title="^Vivado.*"
+    match app-id=r#"^Vivado$"# title=r#"^Vivado.*"#
     open-floating false
 }
 
 // Screenshot pin window. niri has no sticky pin, but floating windows are
 // always drawn above tiled windows on the current workspace.
 window-rule {
-    match app-id="swayimg_pin"
+    match app-id=r#"^swayimg_pin$"#
     open-floating true
     opacity 0.9
 }
 
+// Video & Picture-in-Picture stay opaque even when unfocused.
 window-rule {
-    match app-id=r#"firefox$"# title="^Picture-in-Picture$"
+    match app-id=r#"firefox$"# title=r#"^Picture-in-Picture$"#
     open-floating true
+    opacity 1.0
+}
+
+window-rule {
+    match app-id=r#"^mpv$"#
+    opacity 1.0
 }
 
 // niri 26.12 background effects.
 window-rule {
-    match app-id="^foot$"
+    match app-id=r#"^foot$"#
     background-effect {
         blur true
         xray true
@@ -81,12 +89,12 @@ window-rule {
 }
 
 layer-rule {
-    match namespace="^swaync-(control-center|notification-window)$"
+    match namespace=r#"^swaync-(control-center|notification-window)$"#
     block-out-from "screencast"
 }
 
 layer-rule {
-    match namespace="^launcher$"
+    match namespace=r#"^launcher$"#
     geometry-corner-radius 12
     background-effect {
         blur true
