@@ -30,6 +30,7 @@ stow_packages=(
 	surfer
 	swaync
 	swaylock
+	swappy
 	cliphist
 	swayimg
 	tmux
@@ -77,6 +78,7 @@ default_user_packages=(
 	surfer
 	swaync
 	swaylock
+	swappy
 	cliphist
 	swayimg
 	tmux
@@ -281,6 +283,7 @@ stow_user_package() {
 		surfer) run_stow "$HOME/.config/surfer" surfer ;;
 		swaync) run_stow "$HOME/.config/swaync" swaync ;;
 		swaylock) run_stow "$HOME/.config/swaylock" swaylock ;;
+		swappy) run_stow "$HOME/.config/swappy" swappy ;;
 		cliphist) run_stow "$HOME/.config/cliphist" cliphist ;;
 		swayimg) run_stow "$HOME/.config/swayimg" swayimg ;;
 		tmux) run_stow "$HOME/.config/tmux" tmux ;;
