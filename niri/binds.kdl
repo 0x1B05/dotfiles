@@ -14,7 +14,8 @@ binds {
     Mod+Shift+B repeat=false { spawn "~/dotfiles/waybar/launch.sh"; }
 
     // Screenshot, clipboard, and wallpaper
-    Mod+A repeat=false { spawn "~/dotfiles/scripts/screenshot.sh"; }
+    Mod+A repeat=false { screenshot; }
+    Mod+Shift+A repeat=false hotkey-overlay-title="Edit or Pin Clipboard Image" { spawn "~/dotfiles/scripts/screenshot.sh"; }
     Mod+V repeat=false { spawn "~/dotfiles/scripts/cliphist.sh"; }
     Mod+Shift+W repeat=false hotkey-overlay-title="Random Wallpaper" { spawn "~/dotfiles/scripts/wallpaper.sh"; }
     Mod+Ctrl+W repeat=false hotkey-overlay-title="Select Wallpaper" { spawn "~/dotfiles/scripts/wallpaper.sh" "select"; }

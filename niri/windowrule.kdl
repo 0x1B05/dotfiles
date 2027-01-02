@@ -59,8 +59,15 @@ window-rule {
     open-floating false
 }
 
-// Screenshot pin window. niri has no sticky pin, but floating windows are
-// always drawn above tiled windows on the current workspace.
+// Screenshot annotation (Satty) & pin window.
+window-rule {
+    match app-id=r#"^com\.gabm\.satty$"#
+    open-floating true
+    opacity 1.0
+}
+
+// niri has no sticky pin, but floating windows are always drawn above tiled
+// windows on the current workspace.
 window-rule {
     match app-id=r#"^swayimg_pin$"#
     open-floating true
