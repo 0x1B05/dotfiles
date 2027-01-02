@@ -24,7 +24,8 @@ export FZF_DEFAULT_COMMAND='rg --files --hidden -g "!.git" '
 [[ -f ~/dotfiles/zsh/icons.zsh ]] && source ~/dotfiles/zsh/icons.zsh
 [[ -f ~/dotfiles/zsh/history.zsh ]] && source ~/dotfiles/zsh/history.zsh
 
-paths=(
+typeset -U path
+path=(
     $HOME/.local/bin
     $HOME/.cargo/bin
     $HOME/.local/share/coursier/bin
@@ -33,43 +34,32 @@ paths=(
     /usr/lib/ccache/bin
     /usr/bin
     /usr/sbin
+    $path
 )
-path=$(join_by ":" "${paths[@]}")
-export PATH="$path"
+export PATH
 
 # Start ssh-agent
 [[ -f ~/dotfiles/zsh/ssh-agent.zsh ]] && source ~/dotfiles/zsh/ssh-agent.zsh
 
 autoload -U colors && colors
-autoload edit-command-line;
-autoload run_tmux;
-autoload run_yazi;
-autoload run_lazygit;
+autoload -Uz edit-command-line
 
 zle -N edit-command-line
-bindkey '\ee' edit-command-line
 
 function run_tmux() {
   BUFFER="tmux"
   zle accept-line
 }
 zle -N run_tmux
-bindkey '\et' run_tmux
 
 function run_yazi() {
   zle -I
   y
 }
 zle -N run_yazi
-bindkey '\ey' run_yazi
 
 function run_lazygit() { lazygit }
 zle -N run_lazygit
-bindkey '\eg' run_lazygit
-
-# zsh-history-substring-search is required
-bindkey '^[[A' history-substring-search-up
-bindkey '^[[B' history-substring-search-down
 
 # zsh-vi-mode is required
 function zvm_config() {
@@ -79,11 +69,20 @@ function zvm_config() {
     ZVM_VI_HIGHLIGHT_EXTRASTYLE='bold'
 }
 
+function zvm_after_init() {
+    bindkey '\ee' edit-command-line
+    bindkey '\et' run_tmux
+    bindkey '\ey' run_yazi
+    bindkey '\eg' run_lazygit
+    bindkey '^[[A' history-substring-search-up
+    bindkey '^[[B' history-substring-search-down
+    bindkey '^[l' forward-word
+    bindkey '^e' autosuggest-accept
+}
+
 function zvm_after_lazy_keybindings() {
     bindkey -M vicmd "H" vi-beginning-of-line
     bindkey -M vicmd "L" vi-end-of-line
-    bindkey -M viins '^[l' forward-word
-    bindkey -M viins '^e' autosuggest-accept
 }
 
 # Created by Zap installer
@@ -91,26 +90,20 @@ ZAP_HOME="${XDG_DATA_HOME:-$HOME/.local/share}/zap"
 [ -f "$ZAP_HOME/zap.zsh" ] && source "$ZAP_HOME/zap.zsh"
 
 plug "zap-zsh/supercharge"
-plug "zsh-users/zsh-autosuggestions"
-plug "zsh-users/zsh-syntax-highlighting"
 plug "zsh-users/zsh-completions"
-# Fish-like syntax highlighting for Zsh.
-# zsh-users/zsh-syntax-highlighting must be sourced after completion
-plug "zsh-users/zsh-syntax-highlighting"
-# Fish-like history search (up arrow) for Zsh.
-# zsh-users/zsh-history-substring-search must be sourced after zsh-users/zsh-syntax-highlighting
-plug "zsh-users/zsh-history-substring-search"
-plug "wookayin/fzf-fasd"
-plug "Aloxaf/fzf-tab"
-# Fish-like autosuggestions for Zsh.
-plug "zsh-users/zsh-autosuggestions"
-plug "hlissner/zsh-autopair"
-# plug "jeffreytse/zsh-vi-mode" --source zsh-vi-mode.plugin.zsh
-plug "jeffreytse/zsh-vi-mode"
 
-# Load and initialise completion system
+# Load and initialise completion system (must run before fzf-tab)
 autoload -Uz compinit
 compinit
+
+plug "Aloxaf/fzf-tab"
+plug "wookayin/fzf-fasd"
+plug "hlissner/zsh-autopair"
+plug "zsh-users/zsh-autosuggestions"
+plug "jeffreytse/zsh-vi-mode"
+# zsh-syntax-highlighting must come after compinit and before history-substring-search
+plug "zsh-users/zsh-syntax-highlighting"
+plug "zsh-users/zsh-history-substring-search"
 
 eval "$(zoxide init zsh)"
 eval "$(starship init zsh)"

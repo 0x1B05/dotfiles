@@ -34,15 +34,18 @@ undelfile() {
 }
 
 trash() {
-    read -p "Are you sure you want to move $@ to trash? [y/n]" confirm
-    if [[ $confirm == 'y' || $confirm == 'Y' ]]; then
+    local confirm
+    read "confirm?Are you sure you want to move $* to trash? [y/n] "
+    if [[ $confirm == [yY] ]]; then
+        mkdir -p ~/.trash
         mv -i "$@" ~/.trash/
     fi
 }
 
 cleartrash() {
-    read -p "Are you sure you want to clear the trash? [n]" confirm
-    if [[ $confirm == 'y' || $confirm == 'Y' ]]; then
+    local confirm
+    read "confirm?Are you sure you want to clear the trash? [y/N] "
+    if [[ $confirm == [yY] ]]; then
         /bin/rm -rf ~/.trash/*
     fi
 }
